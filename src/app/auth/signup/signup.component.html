@@ -3,33 +3,44 @@
     <h2>Sign Up</h2>
     <p>Create your Expense Tracker Pro account!</p>
     
-    <form class="signup-form">
-      <div class="form-group">
+    <form class="signup-form" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+      <div class="form-group" >
         <label for="name">Full Name</label>
-        <input type="text" id="name" placeholder="Enter your full name">
+        <input type="text" id="name" placeholder="Enter your full name" formControlName="name">
       </div>
       
       <div class="form-group">
         <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Enter your email">
+        <input type="email" id="email" placeholder="Enter your email" formControlName="email">
       </div>
       
       <div class="form-group">
         <label for="password">Password</label>
-        <input type="password" id="password" placeholder="Create a password">
+        <input type="password" id="password" placeholder="Create a password" formControlName="password">
       </div>
       
       <div class="form-group">
         <label for="confirmPassword">Confirm Password</label>
-        <input type="password" id="confirmPassword" placeholder="Confirm your password">
+        <input type="password" id="confirmPassword" placeholder="Confirm your password" formControlName="confirmPassword">
+        <!-- Show error when passwords don't match -->
+        <div class="error-message" *ngIf="!validPassword && signupForm.get('confirmPassword')?.value">
+          <small>Passwords do not match</small>
+        </div>
       </div>
       
-      <button type="submit" class="btn btn-primary">Sign Up</button>
+      <button type="submit" class="btn btn-primary" [disabled]="signupForm.invalid || !validPassword">Sign Up</button>
+      
+      <!-- Debug info to see form status -->
+      <div class="debug-info">
+        <p>Form Valid: {{ signupForm.valid }}</p>
+        <p>Passwords Match: {{ validPassword }}</p>
+        <p>Button Disabled: {{ signupForm.invalid || !validPassword }}</p>
+      </div>
     </form>
     
     <div class="navigation-links">
-      <p>Already have an account? <a href="#">Login here</a></p>
-      <p><a href="#">Go to Dashboard</a></p>
+      <p>Already have an account? <a routerLink="/auth/login">Login here</a></p>
+      <p><a routerLink="/dashboard">Go to Dashboard</a></p>
     </div>
   </div>
 </div>
